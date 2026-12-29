@@ -61,7 +61,7 @@ Every repair is the same action: apply all saved votes again. That is safe at an
 - **Missed events:** Pub/Sub does not store messages. Whenever Redis confirms a subscription, including after a reconnect, the hub sends fresh state.
 - **Joining:** a viewer enters the room before its snapshot is read, so a vote in between is not lost.
 - **Slow viewers:** a full send buffer means disconnection. The browser reconnects and gets current state.
-- **Order:** votes are never removed, so hub and browser ignore results with a lower total.
+- **Order:** votes are never removed, so hub and browser ignore results with a lower total. Polls carry a `revision` that grows with every change by the owner, so a snapshot that loaded slowly cannot reopen a poll that was just closed.
 
 ## When something is down
 

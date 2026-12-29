@@ -1,6 +1,6 @@
 # Deployment
 
-> Status: prepared, not deployed. It needs your Render, MongoDB Atlas and GitHub accounts.
+> Status: prepared, not deployed yet.
 
 Limits below were checked on 29 December 2026.
 
@@ -47,7 +47,7 @@ Both secrets are generated for you. If a name was taken, Render adds a suffix to
 2. Sign up, create a poll, and open its results page on a laptop.
 3. Vote from a phone on mobile data. The laptop must update without a refresh.
 4. Send more votes: `API_URL=https://<api> node scripts/simulate-votes.mjs <slug> 40`
-5. **Check the client IP header.** Rate limits depend on it, and Render's pages that I read do not name it. This sends a different fake address each time:
+5. **Check the client IP header.** Rate limits depend on it, and the Render pages checked for this guide do not name it. This sends a different fake address each time:
 
 ```bash
 for i in $(seq 25); do curl -s -o /dev/null -w "%{http_code} " -X POST https://<api>/api/v1/auth/login \

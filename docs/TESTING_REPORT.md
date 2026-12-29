@@ -6,11 +6,11 @@
 
 | Suite | Result |
 |---|---|
-| Backend integration, 18 tests on real MongoDB and Redis | Pass |
-| Backend unit, 6 tests | Pass |
-| Frontend, 9 tests | Pass |
+| Backend integration, 21 tests on real MongoDB and Redis | Pass |
+| Backend unit, 8 tests | Pass |
+| Frontend, 14 tests | Pass |
 | `go vet`, `gofmt`, ESLint | Clean |
-| `npm audit` | 0 vulnerabilities |
+| `npm audit`, `govulncheck` | 0 known vulnerabilities |
 | Production builds: frontend, and Go for Linux | Succeed |
 
 | Requirement | Test |
@@ -23,6 +23,10 @@
 | Crash between saving and counting a vote | `TestRestartRepairsUncountedVote` |
 | Counting twice and partial rebuilds are refused | `TestTallyCountsEachVoteOnceAndRefusesPartialData` |
 | Options edited while the first votes arrive | `TestEditRacingWithFirstVotes` |
+| Voting rules changed while the first vote arrives | `TestRuleChangeRacingWithFirstVote` |
+| Poll deleted while votes arrive | `TestDeleteRacingWithVotesLeavesNothingBehind` |
+| An old snapshot cannot undo a newer poll state | `TestSlowSnapshotDoesNotReopenAClosedPoll`, `TestSlowResyncDoesNotReopenAClosedPoll` |
+| Viewers coming and going | `TestViewersComingAndGoingLeakNothing` |
 | Login, forged tokens, password storage | `TestAuthentication`, `TestTokenServiceRejectsForgeries` |
 | Other users cannot see or manage a poll | `TestOnlyTheOwnerCanManageAPoll` |
 | Broken JSON, wrong IDs, invalid votes | `TestMalformedRequests` |
@@ -30,6 +34,18 @@
 | Rate limits, CORS, WebSocket origin | `TestRateLimit`, `TestCrossOriginRules` |
 
 **Do the tests catch real bugs?** I removed the check that stops double counting. Two tests failed, one of them reporting 404 votes instead of 400. With the check back, the integration suite passed five times in a row.
+
+## From outside
+
+A separate script started two server processes and used only HTTP, WebSockets and Redis' own `MONITOR`. All 48 checks passed.
+
+| Check | Result |
+|---|---|
+| 1000 voters and 600 viewers on two servers | Every vote counted, every viewer ended on the exact result |
+| Speed on one laptop, everything included | About 250 votes per second |
+| Vote on one server to screen on the other | 9 ms typical, 79 ms at most |
+| One server killed while 200 people voted and retried | Exactly 200 votes |
+| Connection idle for 80 seconds | Stays open, still receives votes |
 
 ## In the browser
 
@@ -51,6 +67,11 @@
 3. **The header was too wide for small phones** when signed in.
 4. **Cancelled requests were logged as server errors.**
 5. **A mistyped `REDIS_URL` printed its password in the log.** Found in the review before publishing, now covered by a test.
+6. **A vote could slip past a rule change.** If the owner made a poll sign-in-only at the moment of the first vote, both succeeded.
+7. **A closed poll could look open again** when a slow snapshot arrived after the change.
+8. **A tab left open for more than 24 hours got stuck** on an error in place of the login page.
+9. **Deleting a poll while people voted left a few votes in the database.**
+10. **`/login?next=//` crashed the page.**
 
 ## Not tested
 
@@ -59,4 +80,4 @@
 - Go's race detector, which needs a C compiler here. The workflow runs it.
 - Safari, Firefox and physical phones. Phone sizes were emulated in Chromium.
 - Screen readers.
-- More than 500 voters, or many simultaneous viewers.
+- More than 1000 voters or 600 simultaneous viewers.

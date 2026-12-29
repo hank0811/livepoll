@@ -163,11 +163,12 @@ Options live inside the poll because they are always read together and there are
 
 ## Known limits
 
-- One vote per browser is not one vote per person. Use sign-in-only polls when that matters.
+- One vote per browser is not one vote per person, and a script can pose as many browsers (`simulate-votes.mjs` does). Rate limits only slow that down. Use sign-in-only polls when it matters.
 - No password reset or email verification.
 - Logging out removes the token from the browser. The token itself stays valid until it expires.
+- The number of WebSocket connections per visitor is not limited.
 - On free hosting the API sleeps after 15 idle minutes, and the first visit then takes about a minute.
 
 ## More
 
-[API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Testing report](docs/TESTING_REPORT.md) · [Learning notes](LEARNING_NOTES.md) · [Project status](PROJECT_STATUS.md)
+[API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Testing report](docs/TESTING_REPORT.md)
