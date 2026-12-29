@@ -29,6 +29,7 @@ const (
 	slugAttempts         = 5
 	slugLength           = 10
 	listConcurrency      = 8
+	lateVoteSweep        = 5 * time.Second
 )
 
 type PollStore interface {
@@ -39,7 +40,7 @@ type PollStore interface {
 	ListByOwner(ctx context.Context, ownerID bson.ObjectID, skip, limit int64) ([]models.Poll, int64, error)
 	Update(ctx context.Context, poll *models.Poll, optionsChanged bool) (*models.Poll, error)
 	SetStatus(ctx context.Context, id, ownerID bson.ObjectID, status models.PollStatus, clearClosesAt bool, now time.Time) (*models.Poll, error)
-	StartVoting(ctx context.Context, id bson.ObjectID, chosen []string) error
+	StartVoting(ctx context.Context, poll *models.Poll, chosen []string) error
 	Delete(ctx context.Context, id, ownerID bson.ObjectID) error
 }
 
@@ -187,14 +188,21 @@ func (s *PollService) Delete(ctx context.Context, id, ownerID bson.ObjectID) err
 		return err
 	}
 	ctx = context.WithoutCancel(ctx)
+	s.deleteVotes(ctx, id)
+	s.live.Broadcast(ctx, id.Hex(), models.Event{Type: models.EventDeleted})
+	// A vote that was checked just before the poll went away can still be
+	// saved just after it. Clean up once more when those have finished.
+	time.AfterFunc(lateVoteSweep, func() { s.deleteVotes(ctx, id) })
+	return nil
+}
+
+func (s *PollService) deleteVotes(ctx context.Context, id bson.ObjectID) {
 	if err := s.votes.DeleteByPoll(ctx, id); err != nil {
 		slog.Error("delete votes of removed poll", "poll", id.Hex(), "error", err)
 	}
 	if err := s.results.Delete(ctx, id); err != nil {
 		slog.Warn("delete counters of removed poll, they will expire", "poll", id.Hex(), "error", err)
 	}
-	s.live.Broadcast(ctx, id.Hex(), models.Event{Type: models.EventDeleted})
-	return nil
 }
 
 // Snapshot loads the full live state of a poll for new and reconnecting

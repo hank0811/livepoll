@@ -35,3 +35,11 @@ test('datetime-local values survive a round trip', () => {
   expect(new Date(toLocalInput(iso)).toISOString()).toBe(iso);
   expect(toLocalInput(null)).toBe('');
 });
+
+test('an older poll state does not undo a newer one', () => {
+  const poll = (status, revision) => ({ type: 'poll', poll: { status, revision } });
+  let state = liveReducer({ poll: null }, poll('closed', 2));
+  state = liveReducer(state, poll('open', 1));
+  expect(state.poll.status).toBe('closed');
+  expect(liveReducer(state, poll('open', 3)).poll.status).toBe('open');
+});

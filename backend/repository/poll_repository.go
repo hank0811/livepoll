@@ -97,12 +97,14 @@ func (r *PollRepository) SetStatus(ctx context.Context, id, ownerID bson.ObjectI
 	return r.findOneAndSet(ctx, bson.M{"_id": id, "ownerId": ownerID}, set)
 }
 
-// StartVoting marks the poll as having votes, but only while it is open and
-// still contains the chosen options. It returns ErrNotFound when the poll
-// changed since it was read, and the caller then reads it again.
-func (r *PollRepository) StartVoting(ctx context.Context, id bson.ObjectID, chosen []string) error {
+// StartVoting marks the poll as having votes, but only while it is open, still
+// contains the chosen options and has the voting rules the vote was checked
+// against. It returns ErrNotFound when the poll changed since it was read, and
+// the caller then reads it again.
+func (r *PollRepository) StartVoting(ctx context.Context, poll *models.Poll, chosen []string) error {
 	res, err := r.polls.UpdateOne(ctx, bson.M{
-		"_id": id, "status": models.StatusOpen, "options.id": bson.M{"$all": chosen},
+		"_id": poll.ID, "status": models.StatusOpen, "options.id": bson.M{"$all": chosen},
+		"allowMultiple": poll.AllowMultiple, "requireLogin": poll.RequireLogin,
 	}, bson.M{"$set": bson.M{"votingStarted": true}})
 	if err != nil {
 		return err
@@ -125,7 +127,7 @@ func (r *PollRepository) Delete(ctx context.Context, id, ownerID bson.ObjectID) 
 }
 
 func (r *PollRepository) findOneAndSet(ctx context.Context, filter, set bson.M) (*models.Poll, error) {
-	return decodePoll(r.polls.FindOneAndUpdate(ctx, filter, bson.M{"$set": set},
+	return decodePoll(r.polls.FindOneAndUpdate(ctx, filter, bson.M{"$set": set, "$inc": bson.M{"revision": 1}},
 		options.FindOneAndUpdate().SetReturnDocument(options.After)))
 }
 

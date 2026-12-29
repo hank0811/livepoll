@@ -13,6 +13,8 @@ export function liveReducer(state, event) {
     case 'connection':
       return { ...state, connection: event.value };
     case 'poll':
+      // A reconnect may bring a state that was loaded before the last change.
+      if (state.poll && event.poll.revision < state.poll.revision) return state;
       return { ...state, poll: event.poll };
     case 'results':
       // Votes are never removed, so a lower total is an older message.

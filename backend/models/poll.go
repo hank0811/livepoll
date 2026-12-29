@@ -37,8 +37,11 @@ type Poll struct {
 	// the guard that stops an owner from changing options under a voter.
 	VotingStarted bool       `bson:"votingStarted"`
 	ClosesAt      *time.Time `bson:"closesAt,omitempty"`
-	CreatedAt     time.Time  `bson:"createdAt"`
-	UpdatedAt     time.Time  `bson:"updatedAt"`
+	// Revision grows with every change by the owner, so receivers can tell an
+	// old snapshot from a newer one.
+	Revision  int64     `bson:"revision"`
+	CreatedAt time.Time `bson:"createdAt"`
+	UpdatedAt time.Time `bson:"updatedAt"`
 }
 
 // IsOpen reports whether votes are accepted at the given moment.
@@ -67,6 +70,7 @@ type PollView struct {
 	RequireLogin  bool       `json:"requireLogin"`
 	Status        PollStatus `json:"status"`
 	VotingStarted bool       `json:"votingStarted"`
+	Revision      int64      `json:"revision"`
 	ClosesAt      *time.Time `json:"closesAt"`
 	CreatedAt     time.Time  `json:"createdAt"`
 	UpdatedAt     time.Time  `json:"updatedAt"`
@@ -82,7 +86,7 @@ func (p *Poll) View(now time.Time) PollView {
 	return PollView{
 		ID: p.ID.Hex(), Slug: p.Slug, Question: p.Question, Description: p.Description,
 		Options: p.Options, AllowMultiple: p.AllowMultiple, RequireLogin: p.RequireLogin,
-		Status: status, VotingStarted: p.VotingStarted, ClosesAt: p.ClosesAt,
+		Status: status, VotingStarted: p.VotingStarted, Revision: p.Revision, ClosesAt: p.ClosesAt,
 		CreatedAt: p.CreatedAt, UpdatedAt: p.UpdatedAt,
 	}
 }

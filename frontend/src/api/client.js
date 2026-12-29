@@ -41,9 +41,9 @@ export async function request(path, { method = 'GET', body, headers = {}, signal
   if (response.ok && data) return data;
 
   const problem = data?.error ?? {};
-  // Only a refused login token ends the session. Other 401s, like a wrong
-  // password, carry a different code.
-  if (problem.code === 'UNAUTHORIZED' && session) onSessionExpired();
+  // These two mean there is no valid login, also when the token ran out in an
+  // open tab. Other 401s, like a wrong password, carry a different code.
+  if (problem.code === 'UNAUTHORIZED' || problem.code === 'LOGIN_REQUIRED') onSessionExpired();
   throw new ApiError(
     response.status,
     problem.code ?? 'UNKNOWN',

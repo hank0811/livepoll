@@ -87,6 +87,9 @@ func (h *Hub) sendSnapshot(pollID string, c *client) {
 		return // The send channel is closed once a client is detached.
 	}
 	for _, event := range events {
+		if event.Poll != nil && event.Poll.Revision < r.revision {
+			continue // The poll changed while this was loading. That event is on its way.
+		}
 		if payload, err := json.Marshal(event); err == nil {
 			c.enqueue(payload)
 		}

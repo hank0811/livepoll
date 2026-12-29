@@ -19,7 +19,12 @@ export const voteUrl = (slug) => `${window.location.origin}/p/${slug}`;
 
 /** Allows only paths inside this site, so ?next= cannot redirect elsewhere. */
 export function safeNext(next) {
-  if (!next || !next.startsWith('/')) return '/dashboard';
-  const url = new URL(next, window.location.origin);
-  return url.origin === window.location.origin ? url.pathname + url.search : '/dashboard';
+  if (!next?.startsWith('/')) return '/dashboard';
+  try {
+    const url = new URL(next, window.location.origin);
+    if (url.origin === window.location.origin) return url.pathname + url.search;
+  } catch {
+    // Not an address at all, such as "//".
+  }
+  return '/dashboard';
 }

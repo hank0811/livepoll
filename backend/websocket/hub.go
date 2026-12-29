@@ -56,6 +56,7 @@ type room struct {
 	scheduled bool
 	lastFlush time.Time
 	lastTotal int64
+	revision  int64 // Newest poll state seen.
 }
 
 func NewHub(events Subscriber, presence PresenceTracker, snapshot SnapshotFunc) *Hub {
@@ -110,6 +111,12 @@ func (h *Hub) Deliver(pollID string, event models.Event) {
 			return // Votes are never removed, so a lower total is an old snapshot.
 		}
 		r.lastTotal = event.Results.TotalVotes
+	}
+	if event.Type == models.EventPoll {
+		if event.Poll == nil || event.Poll.Revision < r.revision {
+			return // Loaded before a change that viewers already know about.
+		}
+		r.revision = event.Poll.Revision
 	}
 	r.pending[event.Type] = event
 	if r.scheduled {

@@ -71,12 +71,12 @@ func (s *VoteService) Cast(ctx context.Context, slug string, voter Voter, in Vot
 		return nil, err
 	}
 	if !poll.VotingStarted {
-		err := s.polls.StartVoting(ctx, poll.ID, chosen)
+		err := s.polls.StartVoting(ctx, poll, chosen)
 		if errors.Is(err, models.ErrNotFound) {
 			// The owner edited, closed or deleted the poll a moment ago.
 			// Check again so the voter gets the accurate reason.
 			if poll, chosen, key, err = s.check(ctx, slug, voter, in); err == nil {
-				err = s.polls.StartVoting(ctx, poll.ID, chosen)
+				err = s.polls.StartVoting(ctx, poll, chosen)
 			}
 		}
 		if err != nil {
