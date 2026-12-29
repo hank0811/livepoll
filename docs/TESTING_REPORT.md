@@ -7,7 +7,7 @@
 | Suite | Result |
 |---|---|
 | Backend integration, 18 tests on real MongoDB and Redis | Pass |
-| Backend unit, 5 tests | Pass |
+| Backend unit, 6 tests | Pass |
 | Frontend, 9 tests | Pass |
 | `go vet`, `gofmt`, ESLint | Clean |
 | `npm audit` | 0 vulnerabilities |
@@ -50,6 +50,7 @@
 2. **Partial counters could be marked complete** if Redis lost its data in the middle of a rebuild. Found by reading the code, then covered by a test.
 3. **The header was too wide for small phones** when signed in.
 4. **Cancelled requests were logged as server errors.**
+5. **A mistyped `REDIS_URL` printed its password in the log.** Found in the review before publishing, now covered by a test.
 
 ## Not tested
 

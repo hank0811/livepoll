@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Dependencies and builds
 node_modules/
@@ -10,6 +12,9 @@ coverage/
 *.exe
 *.test
 *.out
+
+# Portable local tools and databases
+.devtools/
 
 # Editors and OS
 .vscode/

@@ -3,7 +3,7 @@
 package redis
 
 import (
-	"fmt"
+	"errors"
 	"time"
 
 	goredis "github.com/redis/go-redis/v9"
@@ -15,7 +15,8 @@ import (
 func NewClient(url string) (*goredis.Client, error) {
 	opts, err := goredis.ParseURL(url)
 	if err != nil {
-		return nil, fmt.Errorf("parse REDIS_URL: %w", err)
+		// The parser's error quotes the URL, which contains the password.
+		return nil, errors.New("REDIS_URL is not a valid redis:// or rediss:// URL (special characters in the password must be percent-encoded)")
 	}
 	opts.DialTimeout = 2 * time.Second
 	opts.ReadTimeout = 2 * time.Second
