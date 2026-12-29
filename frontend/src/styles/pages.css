@@ -1,0 +1,447 @@
+/* Landing */
+.hero {
+  background: var(--mist);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 6.5rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.hero .lede {
+  max-width: 30rem;
+  margin-block: 1.25rem 2rem;
+  font-size: 1.1875rem;
+}
+
+.sample {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1.5rem 3rem -1.5rem rgb(7 76 47 / 28%);
+}
+
+.sample-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sample-choices [aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.sample-note {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.how {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.how h2,
+.trust h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Bars that fill up from step to step, like a poll in progress. */
+.steps li {
+  padding-top: 1.25rem;
+  background: linear-gradient(var(--green) 0 0) no-repeat left top / 33% 6px,
+    linear-gradient(var(--line) 0 0) no-repeat left top / 100% 6px;
+}
+
+.steps li:nth-child(2) {
+  background-size:
+    66% 6px,
+    100% 6px;
+}
+
+.steps li:nth-child(3) {
+  background-size:
+    100% 6px,
+    100% 6px;
+}
+
+.steps p {
+  margin-top: 0.375rem;
+  color: var(--ink-soft);
+}
+
+.trust {
+  background: var(--green-deep);
+  color: #fff;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2rem 4rem;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.trust dl {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.trust dt {
+  font: 650 1.125rem/1.3 var(--display);
+}
+
+.trust dd {
+  color: #c9e4d3;
+}
+
+/* Login and signup */
+.auth {
+  max-width: 25rem;
+  padding-block: clamp(2.5rem, 9vh, 6rem) 4rem;
+}
+
+.auth .lede {
+  margin-block: 0.5rem 2rem;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.poll-form {
+  margin-top: 2rem;
+}
+
+/* Dashboard */
+.page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.page-head h1 {
+  color: var(--ink);
+}
+
+.poll-list {
+  border-top: 1px solid var(--line);
+}
+
+.poll-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 5rem 7rem;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.125rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+
+.poll-row:hover {
+  background: var(--mist);
+}
+
+.poll-row-main {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.poll-row-main strong {
+  overflow: hidden;
+  font: 600 1.0625rem/1.35 var(--display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poll-row-main span,
+.poll-row time {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poll-row-votes {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Manage */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 1.5rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.manage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.question {
+  margin-block: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.question ~ .bars,
+.lede + .bars {
+  margin-top: 1.75rem;
+}
+
+.total {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.total strong {
+  color: var(--ink);
+}
+
+.manage-side {
+  display: grid;
+  gap: 2rem;
+}
+
+.manage-side section {
+  display: grid;
+  gap: 1rem;
+}
+
+.share {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--mist);
+}
+
+.share .copy-link {
+  flex-direction: column;
+}
+
+.share-qr {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.share-qr svg {
+  flex: none;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Voting */
+.choices {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+
+.choices legend {
+  margin-bottom: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.125rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+
+.choice:hover {
+  background: var(--mist);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.choice input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  outline: none;
+  accent-color: var(--green);
+}
+
+.choice span {
+  min-width: 0;
+}
+
+.vote-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.outcome {
+  margin-block: 0.5rem 1.75rem;
+  color: var(--ink-soft);
+}
+
+.page > .alert {
+  margin-top: 1rem;
+}
+
+/* Results screen, built to be read from the back of a room */
+.stage {
+  overflow: auto;
+  background: var(--paper);
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5rem;
+}
+
+.question-large {
+  margin-block: 1.25rem 2.25rem;
+  font-size: clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem);
+  line-height: 1.08;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.stage-total {
+  margin-top: 2rem;
+  color: var(--ink-soft);
+  font-size: 1.25rem;
+}
+
+.stage-total strong {
+  color: var(--ink);
+  font: 700 2.5rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.join {
+  display: grid;
+  gap: 0.375rem;
+  width: 17rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--mist);
+}
+
+.join svg {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.join a {
+  overflow-wrap: anywhere;
+}
+
+.join p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 56rem) {
+  .hero-grid,
+  .trust-grid,
+  .manage-grid,
+  .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .join {
+    width: 100%;
+    max-width: 20rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .poll-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    padding-inline: 0;
+  }
+
+  .poll-row-main {
+    grid-column: 1 / -1;
+  }
+
+  .poll-row time {
+    display: none;
+  }
+}
