@@ -60,6 +60,22 @@ A separate script started two server processes and used only HTTP, WebSockets an
 | Sign-in-only poll | Login returns to the poll, then the vote works |
 | Widths 320, 375, 768 and 1024 px | No sideways scrolling |
 
+## On the live site
+
+Checked on 29 December 2026 against the deployed app on free plans.
+
+| Check | Result |
+|---|---|
+| Sign up, create a poll, vote in a second tab | Works. An empty option was refused |
+| Votes from 76 more people, with 10 extra viewers | All counted. Every viewer and both browser tabs showed the exact total without a reload |
+| From pressing vote to a viewer's screen | 204 ms typical, 373 ms at most (15 votes) |
+| 20 simultaneous votes from one browser | 1 counted |
+| Closing and reopening | The voter's tab changed by itself. A vote on the closed poll was refused |
+| Connection quiet for 71 seconds | Still received the closing |
+| No login, forged token, other websites | Refused |
+| 25 quick logins | Blocked after 20, also with a faked `X-Forwarded-For` |
+| Server log | No errors |
+
 ## Bugs found and fixed
 
 1. **The app crashed on load in current Chrome.** An effect returned the result of `window.scrollTo`, which is now a Promise. Unit tests did not show it, the browser did.
@@ -75,9 +91,8 @@ A separate script started two server processes and used only HTTP, WebSockets an
 
 ## Not tested
 
-- **Any deployed version.** Everything above ran on one computer.
-- The Docker image, `docker-compose.yml` and the GitHub Actions workflow. Docker was not available.
-- Go's race detector, which needs a C compiler here. The workflow runs it.
+- On the live site: waking up after a quiet period, separate rate limits for visitors on different networks, and large audiences.
+- `docker-compose.yml`. The Docker image itself runs in production, and GitHub Actions runs the tests with Go's race detector.
 - Safari, Firefox and physical phones. Phone sizes were emulated in Chromium.
 - Screen readers.
 - More than 1000 voters or 600 simultaneous viewers.

@@ -2,7 +2,7 @@
 
 Create a poll, share the link, and watch the results change as people vote. Nobody has to refresh.
 
-**Live app:** _not deployed yet, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)_
+**Live app:** https://livepoll-web.onrender.com (free hosting: after a quiet period, the first visit can take about a minute)
 
 ## What it does
 
